@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Vestidos</title>
+
+    <style>
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif; 
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            background-color: #ffb6c1;
+            padding: 10px;
+        }
+
+        nav a {
+            margin: 0 15px;
+            font-weight: bold;
+            color: black;
+            text-decoration: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            background: #fff;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .carrito {
+            background: #ffe4ec;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #ddd;
+            text-align: center;
+            padding: 10px;
+            margin-top: auto;
+        }
+
+        button {
+            background-color: #ff8fa3;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff6f87;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="vestidos.html">Vestidos</a>
+    <a href="faldas.html">Faldas</a>
+</nav>
+
+<h2 style="text-align:center; margin-top:20px;">Vestidos Disponibles</h2>
+
+<div class="grid">
+    <div class="card">
+        <img src="c:\programacion7\descarga (1).jpg">
+        <h3>Vestido 1</h3>
+        <h3>$1000</h3>
+        <button onclick="agregarAlCarrito('Vestido 1')">Agregar</button>
+    </div>
+
+    <div class="card">
+        <img src="c:\programacion7\descarga (2).jpg">
+        <h3>Vestido 2</h3>
+        <h3>$989</h3>
+        <button onclick="agregarAlCarrito('Vestido 2')">Agregar</button>
+    </div>
+
+    <div class="card">
+        <img src="c:\programacion7\images (1).jpg">
+        <h3>Vestido 3</h3>
+        <h3>$1590</h3>
+        <button onclick="agregarAlCarrito('Vestido 3')">Agregar</button>
+    </div>
+
+    <div class="card">
+        <img src="c:\programacion7\images (2).jpg">
+        <h3>Vestido 4</h3>
+        <h3>$1500</h3>
+        <button onclick="agregarAlCarrito('Vestido 4')">Agregar</button>
+    </div>
+
+    <div class="card">
+        <img src="c:\programacion7\images (3).jpg">
+        <h3>Vestido 5</h3>
+        <h3>$3100</h3>
+        <button onclick="agregarAlCarrito('Vestido 5')">Agregar</button>
+    </div>
+
+    <div class="card">
+        <img src="c:\programacion7\images.jpg">
+        <h3>Vestido 6</h3>
+        <h3>$989</h3>
+        <button onclick="agregarAlCarrito('Vestido 6')">Agregar</button>
+    </div>
+</div>
+
+<div class="carrito">
+    <h2>Carrito (<span id="cantidad">0</span>)</h2>
+    <ul id="listaCarrito"></ul>
+</div>
+
+<footer>
+    <span id="contador"></span>
+</footer>
+
+<script>
+    let cantidad = 0;
+    const listaCarrito = document.getElementById("listaCarrito");
+    const cantidadSpan = document.getElementById("cantidad");
+
+    function agregarAlCarrito(producto) {
+      cantidad++;
+      cantidadSpan.textContent = cantidad;
+
+      const li = document.createElement("li");
+      li.textContent = producto;
+      listaCarrito.appendChild(li);
+    }
+
+    let visitas = localStorage.getItem("contadorVisitas");
+    if (!visitas) visitas = 1;
+    else visitas = parseInt(visitas) + 1;
+
+    localStorage.setItem("contadorVisitas", visitas);
+    document.getElementById("contador").textContent =
+        "Número de visitas a esta página: " + visitas;
+</script>
+
+</body>
+</html>
